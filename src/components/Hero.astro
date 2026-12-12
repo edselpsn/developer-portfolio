@@ -1,0 +1,36 @@
+---
+import { site } from "../data/site";
+---
+
+<section class="py-12 sm:py-24 lg:py-28">
+  <p class="mb-8 text-sm text-muted">
+    {site.role} based in the {site.location}
+  </p>
+
+  <h1 class="max-w-4xl text-[clamp(2.25rem,6vw,5rem)] font-medium leading-[1.08] tracking-[-0.045em]">
+    I build websites, automations, and integrations.
+  </h1>
+
+  <p class="mt-8 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+    My background is in web development, technical operations, and IT support,
+    with a focus on business automation and AI integration.
+  </p>
+
+  <div class="mt-10 flex flex-wrap items-center gap-6">
+    <a
+      href="#work"
+      class="inline-flex items-center bg-foreground px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-accent"
+    >
+      View my work
+    </a>
+
+    <a
+      href={site.links.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-sm text-muted transition-colors hover:text-foreground"
+    >
+      GitHub ↗
+    </a>
+  </div>
+</section>

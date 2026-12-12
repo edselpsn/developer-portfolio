@@ -1,0 +1,43 @@
+---
+import { site } from "../data/site";
+---
+
+<section
+  id="contact"
+  class="grid gap-10 border-t border-border py-16 sm:py-24 md:grid-cols-[2fr_3fr] md:gap-12"
+>
+  <h2 class="text-3xl font-medium tracking-tight sm:text-4xl">Contact</h2>
+
+  <div class="space-y-6">
+    <p class="max-w-lg leading-relaxed text-muted">
+      For project inquiries, job opportunities, or resume requests.
+    </p>
+
+    <a
+      href={`mailto:${site.email}`}
+      class="inline-block break-all text-lg underline underline-offset-4 transition-colors hover:text-accent"
+    >
+      {site.email}
+    </a>
+
+    <div class="flex flex-wrap gap-6 text-sm text-muted">
+      <a
+        href={site.links.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-foreground"
+      >
+        GitHub ↗
+      </a>
+
+      <a
+        href={site.links.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-foreground"
+      >
+        LinkedIn ↗
+      </a>
+    </div>
+  </div>
+</section>

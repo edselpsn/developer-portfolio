@@ -1,18 +1,22 @@
 ---
-import "../styles/global.css";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import Capabilities from "../components/Capabilities.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import { site } from "../data/site";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Developer Portfolio</title>
-  </head>
-
-  <body class="flex min-h-screen items-center justify-center bg-neutral-950">
-    <h1 class="text-4xl font-bold text-emerald-400">
-      Hello, Astro + Tailwind!
-    </h1>
-  </body>
-</html>
+<BaseLayout
+  title={`${site.name} | Web Developer, Business Automation & AI Integration`}
+  description={site.description}
+>
+  <main class="mx-auto max-w-6xl px-6">
+    <Hero />
+    <Projects />
+    <Capabilities />
+    <About />
+    <Contact />
+  </main>
+</BaseLayout>

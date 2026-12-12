@@ -1,0 +1,43 @@
+---
+const capabilities = [
+  {
+    title: "Web development",
+    description:
+      "Responsive websites, CMS development, performance, and accessibility.",
+  },
+  {
+    title: "Business automation",
+    description:
+      "Workflow automation, data processing, and reducing repetitive tasks.",
+  },
+  {
+    title: "Systems & AI integration",
+    description: "APIs, third-party services, and AI-powered tools.",
+  },
+  {
+    title: "Technical operations",
+    description: "Hosting, deployments, security, and troubleshooting.",
+  },
+];
+---
+
+<section
+  id="capabilities"
+  class="grid gap-10 border-t border-border py-16 sm:py-24 md:grid-cols-[2fr_3fr] md:gap-12"
+>
+  <h2 class="text-3xl font-medium tracking-tight sm:text-4xl">
+    What I work on
+  </h2>
+
+  <div>
+    {capabilities.map((capability) => (
+      <div class="border-b border-border py-6 first:pt-0 last:border-b-0 last:pb-0">
+        <h3 class="text-xl font-medium tracking-tight">{capability.title}</h3>
+
+        <p class="mt-3 max-w-lg leading-relaxed text-muted">
+          {capability.description}
+        </p>
+      </div>
+    ))}
+  </div>
+</section>
