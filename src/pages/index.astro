@@ -6,12 +6,35 @@ import Capabilities from "../components/Capabilities.astro";
 import About from "../components/About.astro";
 import Contact from "../components/Contact.astro";
 import { site } from "../data/site";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: site.name,
+    jobTitle: site.role,
+    description: site.description,
+    knowsAbout: [
+      "Web Development",
+      "Business Automation",
+      "Systems Integration",
+      "AI Integration",
+      "Technical Operations",
+      "IT Support",
+    ],
+  },
+};
 ---
 
 <BaseLayout
   title={`${site.name} | Web Developer, Business Automation & AI Integration`}
   description={site.description}
 >
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  />
   <main class="mx-auto max-w-6xl px-6">
     <Hero />
     <Projects />

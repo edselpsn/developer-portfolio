@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { projects, type Project } from "../../data/projects";
+import { site } from "../../data/site";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} | ${site.name}`}
+  description={
+    project.description || `${project.title}, a planned portfolio project.`
+  }
+  noindex={project.status !== "completed"}
+>
+  <main class="mx-auto max-w-6xl px-6 py-16 sm:py-24">
+    <a
+      href="/#work"
+      class="text-sm text-muted transition-colors hover:text-foreground"
+    >
+      ← Back to work
+    </a>
+
+    <h1 class="mt-12 text-4xl font-medium tracking-tight sm:text-6xl">
+      {project.title}
+    </h1>
+
+    {project.description && (
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        {project.description}
+      </p>
+    )}
+
+    <p class="mt-6 text-sm text-muted">
+      {project.status === "completed"
+        ? "Completed"
+        : project.status === "in-development"
+          ? "In development"
+          : "Planned"}
+    </p>
+  </main>
+</BaseLayout>
